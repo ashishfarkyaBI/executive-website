@@ -1,0 +1,58 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { articles } from '../../data/articles.js';
+
+const sorted = [...articles].sort((a, b) => (a.dateSort < b.dateSort ? 1 : -1));
+---
+
+<Layout
+  title="Articles"
+  active="articles"
+  description="Writing on operating discipline, strategy, and governance from Eleanor Marsh."
+>
+  <section class="border-b border-line bg-white">
+    <div class="mx-auto max-w-content px-6 py-20 sm:px-8 sm:py-28">
+      <p class="font-mono text-[0.72rem] uppercase tracking-widest2 text-gold-dark">Writing</p>
+      <h1 class="mt-5 text-balance font-display text-4xl font-medium leading-tight text-navy-950 sm:text-5xl">
+        Notes on operating discipline.
+      </h1>
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-muted">
+        Short essays on strategy, governance, and the operating habits that
+        separate a plan from a result.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="mx-auto max-w-content px-6 py-16 sm:px-8">
+      <div class="border-t border-line">
+        {
+          sorted.map((article) => (
+            <a
+              href={`/articles/${article.slug}`}
+              class="ledger-row group grid gap-2 py-8 transition sm:grid-cols-[8rem_1fr_auto] sm:items-baseline sm:gap-8"
+            >
+              <p class="font-mono text-xs uppercase tracking-widest2 text-muted">
+                {article.date}
+              </p>
+              <div>
+                <p class="font-mono text-[0.65rem] uppercase tracking-widest2 text-gold-dark">
+                  {article.category}
+                </p>
+                <h2 class="mt-2 font-display text-2xl text-navy-950 group-hover:text-navy-700">
+                  {article.title}
+                </h2>
+                <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+                  {article.excerpt}
+                </p>
+              </div>
+              <span class="hidden font-mono text-[0.7rem] uppercase tracking-widest2 text-navy-900 group-hover:text-gold-dark sm:inline">
+                Read &rarr;
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>

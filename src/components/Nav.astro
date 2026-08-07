@@ -1,0 +1,74 @@
+---
+export interface Props {
+  active?: string;
+  initials?: string;
+}
+const { active = '', initials = 'E.M.' } = Astro.props;
+
+const links = [
+  { href: '/', label: 'Home', key: 'home' },
+  { href: '/about', label: 'About', key: 'about' },
+  { href: '/articles', label: 'Articles', key: 'articles' },
+  { href: '/contact', label: 'Contact', key: 'contact' },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur">
+  <div class="mx-auto flex max-w-content items-center justify-between px-6 py-4 sm:px-8">
+    <a href="/" class="group flex items-center gap-3">
+      <span
+        class="flex h-9 w-9 items-center justify-center rounded-full border border-navy-800 font-display text-sm text-navy-900 transition group-hover:bg-navy-900 group-hover:text-white"
+      >
+        {initials}
+      </span>
+      <span class="font-mono text-[0.7rem] uppercase tracking-widest2 text-muted">
+        Office of the Executive
+      </span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-8 md:flex">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'font-mono text-[0.72rem] uppercase tracking-widest2 transition-colors',
+              active === link.key
+                ? 'text-navy-900 border-b-[1.5px] border-gold pb-1'
+                : 'text-muted hover:text-navy-900',
+            ]}
+            aria-current={active === link.key ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <details class="relative md:hidden">
+      <summary
+        class="flex cursor-pointer list-none items-center gap-2 font-mono text-[0.7rem] uppercase tracking-widest2 text-navy-900"
+      >
+        Menu
+      </summary>
+      <nav
+        aria-label="Primary mobile"
+        class="absolute right-0 top-10 flex w-48 flex-col gap-1 border border-line bg-white p-3 shadow-lg"
+      >
+        {
+          links.map((link) => (
+            <a
+              href={link.href}
+              class:list={[
+                'ledger-row px-2 py-2 font-mono text-[0.72rem] uppercase tracking-widest2',
+                active === link.key ? 'text-navy-900' : 'text-muted',
+              ]}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+    </details>
+  </div>
+</header>

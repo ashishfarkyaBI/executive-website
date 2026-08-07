@@ -1,0 +1,139 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Contact"
+  active="contact"
+  description="Get in touch with Eleanor Marsh for board, advisory, and speaking inquiries."
+>
+  <section class="border-b border-line bg-white">
+    <div class="mx-auto max-w-content px-6 py-20 sm:px-8 sm:py-28">
+      <p class="font-mono text-[0.72rem] uppercase tracking-widest2 text-gold-dark">Contact</p>
+      <h1 class="mt-5 text-balance font-display text-4xl font-medium leading-tight text-navy-950 sm:text-5xl">
+        Board seats, advisory work, and speaking inquiries.
+      </h1>
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-muted">
+        The fastest way to reach the office is the form below. For press
+        and speaking requests, please note the intended audience and date.
+      </p>
+
+      <div class="mt-14 grid gap-14 lg:grid-cols-[1fr_1.3fr]">
+        <div class="space-y-8 border-l border-line pl-8">
+          <div>
+            <p class="font-mono text-[0.7rem] uppercase tracking-widest2 text-muted">Email</p>
+            <a
+              href="mailto:office@eleanormarsh.com"
+              class="mt-2 block font-display text-xl text-navy-950 hover:text-navy-700"
+              >office@eleanormarsh.com</a
+            >
+          </div>
+          <div>
+            <p class="font-mono text-[0.7rem] uppercase tracking-widest2 text-muted">Office</p>
+            <p class="mt-2 font-display text-xl text-navy-950">New York, NY</p>
+          </div>
+          <div>
+            <p class="font-mono text-[0.7rem] uppercase tracking-widest2 text-muted">
+              Response time
+            </p>
+            <p class="mt-2 font-display text-xl text-navy-950">2 &ndash; 3 business days</p>
+          </div>
+          <div>
+            <p class="font-mono text-[0.7rem] uppercase tracking-widest2 text-muted">Elsewhere</p>
+            <a
+              href="https://www.linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2 block font-display text-xl text-navy-950 hover:text-navy-700"
+              >LinkedIn &rarr;</a
+            >
+          </div>
+        </div>
+
+        <form
+          class="space-y-6"
+          method="POST"
+          action="https://formspree.io/f/your-form-id"
+        >
+          <div class="grid gap-6 sm:grid-cols-2">
+            <div>
+              <label
+                for="name"
+                class="font-mono text-[0.68rem] uppercase tracking-widest2 text-muted"
+                >Name</label
+              >
+              <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                class="mt-2 w-full border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-navy-800"
+                placeholder="Jane Doe"
+              />
+            </div>
+            <div>
+              <label
+                for="email"
+                class="font-mono text-[0.68rem] uppercase tracking-widest2 text-muted"
+                >Email</label
+              >
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                class="mt-2 w-full border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-navy-800"
+                placeholder="jane@company.com"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              for="subject"
+              class="font-mono text-[0.68rem] uppercase tracking-widest2 text-muted"
+              >Subject</label
+            >
+            <select
+              id="subject"
+              name="subject"
+              class="mt-2 w-full border border-line bg-white px-4 py-3 text-sm text-ink focus:border-navy-800"
+            >
+              <option>Board or advisory inquiry</option>
+              <option>Speaking request</option>
+              <option>Press inquiry</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              for="message"
+              class="font-mono text-[0.68rem] uppercase tracking-widest2 text-muted"
+              >Message</label
+            >
+            <textarea
+              id="message"
+              name="message"
+              required
+              rows="6"
+              class="mt-2 w-full border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-navy-800"
+              placeholder="A few lines on context and timing are helpful."></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="inline-flex items-center gap-2 bg-navy-950 px-7 py-3 font-mono text-[0.72rem] uppercase tracking-widest2 text-white transition hover:bg-navy-800"
+          >
+            Send Message
+          </button>
+          <p class="text-xs text-muted">
+            This form posts to Formspree. Replace the form
+            <code class="font-mono text-[0.7rem]">action</code> URL with your
+            own endpoint before deploying.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Layout>
